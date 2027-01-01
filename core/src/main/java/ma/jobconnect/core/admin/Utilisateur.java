@@ -2,6 +2,7 @@ package ma.jobconnect.core.admin;
 
 import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -14,6 +15,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.Version;
+import ma.jobconnect.core.candidat.CandidatProfil;
 import ma.jobconnect.core.offre.Entreprise;
 
 import java.util.HashSet;
@@ -49,6 +51,11 @@ public class Utilisateur {
 
     @Column(name = "actif", nullable = false)
     private boolean actif;
+
+    /** Relation 1-1 : un compte candidat est lié à un seul profil, et un profil à un seul compte. */
+    @OneToOne
+    @JoinColumn(name = "profil_id", unique = true)
+    private CandidatProfil profil;
 
     protected Utilisateur() {
         // requis par JPA
@@ -102,5 +109,20 @@ public class Utilisateur {
 
     public boolean isActif() {
         return actif;
+    }
+
+    /** Lie le profil au compte ; réservé aux comptes ayant le rôle CANDIDAT. */
+    public void lierProfil(CandidatProfil nouveau) {
+        if (nouveau == null) {
+            throw new IllegalArgumentException("Le profil est obligatoire");
+        }
+        if (!possede(Role.CANDIDAT)) {
+            throw new IllegalStateException("Seul un compte CANDIDAT peut avoir un profil");
+        }
+        this.profil = nouveau;
+    }
+
+    public CandidatProfil getProfil() {
+        return profil;
     }
 }
