@@ -2,7 +2,7 @@ package ma.jobconnect.core.securite;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.security.enterprise.authentication.mechanism.http.OpenIdAuthenticationMechanismDefinition;
-import jakarta.security.enterprise.authorization.DeclareRoles;
+import jakarta.annotation.security.DeclareRoles;
 
 /**
  * Fournisseur d'identité Keycloak en OpenID Connect (S-01, S-02).
