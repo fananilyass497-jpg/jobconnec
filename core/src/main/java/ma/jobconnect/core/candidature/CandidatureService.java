@@ -1,6 +1,7 @@
 package ma.jobconnect.core.candidature;
 
 import jakarta.ejb.EJB;
+import ma.jobconnect.core.audit.Audited;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
@@ -25,6 +26,7 @@ public class CandidatureService {
      * RM-02 : si un critère obligatoire n'est pas rempli, la candidature est bloquée,
      * sauf si le recruteur la force avec une justification ; l'alerte part alors vers le manager.
      */
+    @Audited
     public Candidature postuler(Long profilId, Long offreId, boolean forcer, String justification) {
         CandidatProfil profil = em.find(CandidatProfil.class, profilId);
         if (profil == null) {

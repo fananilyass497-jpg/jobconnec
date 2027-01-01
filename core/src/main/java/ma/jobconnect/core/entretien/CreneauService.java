@@ -1,6 +1,7 @@
 package ma.jobconnect.core.entretien;
 
 import jakarta.ejb.Stateless;
+import ma.jobconnect.core.audit.Audited;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.OptimisticLockException;
 import jakarta.persistence.PersistenceContext;
@@ -42,6 +43,7 @@ public class CreneauService {
     }
 
     /** Réserve un créneau libre pour une candidature. */
+    @Audited
     public void reserver(Long creneauId, Long candidatureId, LocalDateTime maintenant) {
         Creneau creneau = trouverCreneau(creneauId);
         Candidature candidature = em.find(Candidature.class, candidatureId);
@@ -63,6 +65,7 @@ public class CreneauService {
     }
 
     /** Le candidat accepte le créneau qui lui a été proposé, dans le délai de 6 h (RM-01). */
+    @Audited
     public void confirmerProposition(Long attenteId, LocalDateTime maintenant) {
         ListeAttente attente = em.find(ListeAttente.class, attenteId);
         if (attente == null || attente.getStatut() != StatutAttente.PROPOSEE || attente.estEchue(maintenant)) {
