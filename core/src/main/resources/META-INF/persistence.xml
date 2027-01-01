@@ -17,6 +17,9 @@
     <class>ma.jobconnect.core.offre.Mission</class>
     <class>ma.jobconnect.core.offre.CritereObligatoire</class>
     <class>ma.jobconnect.core.candidature.Candidature</class>
+    <class>ma.jobconnect.core.entretien.Evaluateur</class>
+    <class>ma.jobconnect.core.entretien.Creneau</class>
+    <class>ma.jobconnect.core.entretien.ListeAttente</class>
     <exclude-unlisted-classes>true</exclude-unlisted-classes>
     <properties>
       <property name="jakarta.persistence.schema-generation.database.action" value="create"/>
