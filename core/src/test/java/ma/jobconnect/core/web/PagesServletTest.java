@@ -45,6 +45,7 @@ class PagesServletTest {
     void rechercheAppelleLeServiceEtAfficheLaJsp() throws Exception {
         when(req.getServletPath()).thenReturn("/recherche");
         when(req.getParameter("ville")).thenReturn("Rabat");
+        when(req.getParameter("competence")).thenReturn(null);
         when(req.getParameter("page")).thenReturn("2");
         when(recherche.rechercherOffres(any(), eq(2), anyInt()))
                 .thenReturn(new RechercheService.PageResultat<Offre>(List.of(), 0, 2, 10));
