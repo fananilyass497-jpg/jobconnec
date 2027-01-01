@@ -26,6 +26,7 @@
     <class>ma.jobconnect.core.entretien.CritereNote</class>
     <class>ma.jobconnect.core.entretien.AvisJury</class>
     <class>ma.jobconnect.core.admin.Utilisateur</class>
+    <class>ma.jobconnect.core.documents.Document</class>
     <exclude-unlisted-classes>true</exclude-unlisted-classes>
     <properties>
       <property name="jakarta.persistence.schema-generation.database.action" value="create"/>
