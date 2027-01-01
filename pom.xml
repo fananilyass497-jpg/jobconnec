@@ -20,7 +20,9 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <jakarta.version>10.0.0</jakarta.version>
     <junit.version>5.10.2</junit.version>
-    <mockito.version>5.11.0</mockito.version>
+    <mockito.version>5.25.0</mockito.version>
+    <!-- Permet à Byte Buddy (Mockito) de fonctionner sur une JDK plus récente que celle qu'il connaît -->
+    <argLine>-Dnet.bytebuddy.experimental=true</argLine>
     <jacoco.version>0.8.12</jacoco.version>
   </properties>
 
