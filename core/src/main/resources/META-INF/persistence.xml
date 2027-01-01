@@ -8,6 +8,14 @@
     <!-- DataSource PostgreSQL configurée dans Payara (voir Dockerfile / compose) -->
     <jta-data-source>jdbc/JobConnectDS</jta-data-source>
     <class>ma.jobconnect.core.candidat.CandidatProfil</class>
+    <class>ma.jobconnect.core.candidat.Identite</class>
+    <class>ma.jobconnect.core.offre.Entreprise</class>
+    <class>ma.jobconnect.core.offre.Competence</class>
+    <class>ma.jobconnect.core.offre.Offre</class>
+    <class>ma.jobconnect.core.offre.OffreEmploi</class>
+    <class>ma.jobconnect.core.offre.OffreStage</class>
+    <class>ma.jobconnect.core.offre.Mission</class>
+    <class>ma.jobconnect.core.offre.CritereObligatoire</class>
     <exclude-unlisted-classes>true</exclude-unlisted-classes>
     <properties>
       <property name="jakarta.persistence.schema-generation.database.action" value="create"/>
