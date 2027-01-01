@@ -54,6 +54,10 @@ public class Creneau {
     @Column(name = "reserve_le")
     private LocalDateTime reserveLe;
 
+    /** Vrai une fois le rappel J-1 envoyé (F-10), pour ne pas le renvoyer. */
+    @Column(name = "rappel_envoye", nullable = false)
+    private boolean rappelEnvoye;
+
     @Column(name = "cree_le", nullable = false, updatable = false)
     private LocalDateTime creeLe;
 
@@ -107,6 +111,21 @@ public class Creneau {
     /** RM-01 : un créneau réservé et non confirmé 24 h avant l'entretien est libéré. */
     public boolean doitEtreLibere(LocalDateTime maintenant) {
         return estReserve() && !confirme && !maintenant.isBefore(debut.minusHours(24));
+    }
+
+    /**
+     * F-10 : rappel à J-1. Vrai si le créneau réservé commence entre 23 h et 25 h,
+     * et que le rappel n'a pas encore été envoyé.
+     */
+    public boolean doitEtreRappele(LocalDateTime maintenant) {
+        return estReserve()
+                && !rappelEnvoye
+                && !debut.isBefore(maintenant.plusHours(23))
+                && debut.isBefore(maintenant.plusHours(25));
+    }
+
+    public void marquerRappelEnvoye() {
+        this.rappelEnvoye = true;
     }
 
     public Long getId() {

@@ -15,8 +15,17 @@ public class ReleveCreneauxTimer {
     @EJB
     RelanceService relance;
 
+    @EJB
+    RappelService rappels;
+
     @Schedule(hour = "*", minute = "*/15", persistent = false)
     public void relever() {
         relance.traiter(LocalDateTime.now());
+    }
+
+    /** F-10 : rappels à J-1 des entretiens réservés. */
+    @Schedule(hour = "*", minute = "*/15", persistent = false)
+    public void rappelsJ1() {
+        rappels.envoyerRappels(LocalDateTime.now());
     }
 }
