@@ -21,6 +21,8 @@
     <class>ma.jobconnect.core.entretien.Creneau</class>
     <class>ma.jobconnect.core.entretien.ListeAttente</class>
     <class>ma.jobconnect.core.audit.AuditLog</class>
+    <class>ma.jobconnect.core.delegation.Recruteur</class>
+    <class>ma.jobconnect.core.delegation.Delegation</class>
     <exclude-unlisted-classes>true</exclude-unlisted-classes>
     <properties>
       <property name="jakarta.persistence.schema-generation.database.action" value="create"/>
