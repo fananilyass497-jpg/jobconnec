@@ -36,6 +36,16 @@ public class CandidatProfil {
     @Column(name = "cree_le", nullable = false, updatable = false)
     private LocalDateTime creeLe;
 
+    /** Qualifications utilisées par le contrôle des critères obligatoires (RM-02). */
+    @Column(name = "diplome", length = 50)
+    private String diplome;
+
+    @Column(name = "annees_experience", nullable = false)
+    private int anneesExperience;
+
+    @Column(name = "autorisation_travail", nullable = false)
+    private boolean autorisationTravail;
+
     protected CandidatProfil() {
         // requis par JPA
     }
@@ -63,6 +73,25 @@ public class CandidatProfil {
     /** Archive le profil. Opération idempotente. */
     public void archiver() {
         this.archive = true;
+    }
+
+    /** Renseigne les qualifications (diplôme, expérience, autorisation de travail). */
+    public void definirQualifications(String diplome, int anneesExperience, boolean autorisationTravail) {
+        this.diplome = diplome;
+        this.anneesExperience = anneesExperience;
+        this.autorisationTravail = autorisationTravail;
+    }
+
+    public String getDiplome() {
+        return diplome;
+    }
+
+    public int getAnneesExperience() {
+        return anneesExperience;
+    }
+
+    public boolean isAutorisationTravail() {
+        return autorisationTravail;
     }
 
     public Long getId() {
