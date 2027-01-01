@@ -1,5 +1,6 @@
 package ma.jobconnect.core.entretien;
 
+import jakarta.annotation.security.RolesAllowed;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
@@ -11,6 +12,7 @@ import java.util.List;
 
 /** Enregistre l'avis du jury et applique la décision finale au pipeline (F-13). */
 @Stateless
+@RolesAllowed("EVALUATEUR")
 public class AvisService {
 
     @PersistenceContext(unitName = "jobconnectPU")

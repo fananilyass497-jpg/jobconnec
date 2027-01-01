@@ -1,5 +1,6 @@
 package ma.jobconnect.core.candidature;
 
+import jakarta.annotation.security.RolesAllowed;
 import jakarta.ejb.EJB;
 import ma.jobconnect.core.audit.Audited;
 import jakarta.ejb.Stateless;
@@ -13,6 +14,7 @@ import java.util.List;
 
 /** Dépôt de candidatures et contrôle des critères obligatoires (F-06, F-08, RM-02). */
 @Stateless
+@RolesAllowed("CANDIDAT")
 public class CandidatureService {
 
     @PersistenceContext(unitName = "jobconnectPU")
