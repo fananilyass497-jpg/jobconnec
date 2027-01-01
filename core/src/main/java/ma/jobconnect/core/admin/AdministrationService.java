@@ -1,5 +1,6 @@
 package ma.jobconnect.core.admin;
 
+import jakarta.annotation.security.RolesAllowed;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
@@ -12,6 +13,7 @@ import java.util.Set;
 
 /** Gestion des utilisateurs, des rôles, des entreprises et du référentiel (F-33). Réservé à ADMIN. */
 @Stateless
+@RolesAllowed("ADMIN")
 public class AdministrationService {
 
     @PersistenceContext(unitName = "jobconnectPU")

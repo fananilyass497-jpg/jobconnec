@@ -1,0 +1,31 @@
+{
+  "realm": "jobconnect",
+  "enabled": true,
+  "bruteForceProtected": true,
+  "failureFactor": 5,
+  "passwordPolicy": "length(12)",
+  "roles": {
+    "realm": [
+      {"name": "ADMIN"},
+      {"name": "RECRUTEUR"},
+      {"name": "MANAGER_ENTREPRISE"},
+      {"name": "EVALUATEUR"},
+      {"name": "CHARGE_CONFORMITE"},
+      {"name": "COMPTABLE"},
+      {"name": "CANDIDAT"}
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "jobconnect-core",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "redirectUris": ["http://localhost:8080/jobconnect-core/*"],
+      "webOrigins": ["http://localhost:8080"]
+    }
+  ]
+}

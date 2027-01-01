@@ -1,11 +1,13 @@
 package ma.jobconnect.core.offre;
 
+import jakarta.annotation.security.RolesAllowed;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 
 /** Publication et gestion des offres (F-02, RM-06). */
 @Stateless
+@RolesAllowed("RECRUTEUR")
 public class OffreService {
 
     @PersistenceContext(unitName = "jobconnectPU")
