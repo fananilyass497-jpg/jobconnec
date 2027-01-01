@@ -11,4 +11,6 @@ RUN mvn -q -B -pl core -am package -DskipTests
 FROM payara/server-full:6.2024.6
 # Déploiement automatique des WAR placés dans ce répertoire
 COPY --from=build --chown=payara:payara /src/core/target/jobconnect-core.war /opt/payara/deployments/
+COPY payara/post-boot.asadmin /opt/payara/config/post-boot.asadmin
+ENV POSTBOOT_COMMANDS=/opt/payara/config/post-boot.asadmin
 EXPOSE 8080 8181

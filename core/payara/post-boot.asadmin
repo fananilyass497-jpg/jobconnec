@@ -1,0 +1,6 @@
+# Exécuté au démarrage de Payara (variable POSTBOOT_COMMANDS). Mots de passe lus depuis l'environnement (S-16).
+create-jdbc-connection-pool --datasourceclassname=org.postgresql.ds.PGConnectionPoolDataSource --restype=javax.sql.ConnectionPoolDataSource --property=serverName=postgres-core:portNumber=5432:databaseName=jobconnect_core:user=${ENV=DB_CORE_USER}:password=${ENV=DB_CORE_PASSWORD} JobConnectPool
+create-jdbc-resource --connectionpoolid=JobConnectPool jdbc/JobConnectDS
+create-jms-resource --restype=jakarta.jms.Topic --property=Name=EmbaucheValidee jms/EmbaucheValidee
+create-jms-resource --restype=jakarta.jms.Queue --property=Name=TestDemande jms/TestDemande
+create-jms-resource --restype=jakarta.jms.Topic --property=Name=TestTermine jms/TestTermine
