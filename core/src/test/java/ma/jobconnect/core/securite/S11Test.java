@@ -17,8 +17,12 @@ import org.junit.jupiter.api.Test;
  */
 class S11Test {
 
-    /** Repère createQuery("...texte" + valeur ...). */
-    private static final Pattern CONCATENATION = Pattern.compile("createQuery\\(\\s*\"[^\"]*\"\\s*\\+");
+    /**
+     * Repère createQuery("...texte" + valeur ...). La concaténation de deux littéraux
+     * (constantes) est permise : le "+" doit être suivi d'autre chose qu'un guillemet.
+     */
+    private static final Pattern CONCATENATION =
+            Pattern.compile("createQuery\\(\\s*\"[^\"]*\"\\s*\\+\\s*[^\"\\s]");
 
     @Test
     void aucuneRequeteConstruiteParConcatenation() throws IOException {
